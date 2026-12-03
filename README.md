@@ -2,6 +2,8 @@
 
 English | [日本語](README.ja.md)
 
+Found a problem or have a request? [Open an issue](https://github.com/moriyama-dev/ca-sole-prop-tax-guide/issues), or use "Report a problem" and "Send a request" at the bottom of the page.
+
 A free entry guide for sole proprietors in Ontario, Canada. Keep it beside your tax software (Wealthsimple Tax is the first target) while you enter Form T2125 and related amounts.
 
 - Use it: <https://moriyama-dev.github.io/ca-sole-prop-tax-guide/>
@@ -138,7 +140,7 @@ There is no build step, and the tool itself has no dependencies.
 
 ## How it was tested
 
-Headless Chromium and Firefox, on both the published page and `file://`: zero external network requests, no console errors, language switch, totals and CPP calculations, copy buttons, export and import round trips (with and without encryption), the erase-all button, paste mode (only lines with amounts are listed, copying marks a line done and moves on, a changed amount loses its mark) and the check (match, missing line, line entered twice, cents-only difference).
+Headless Chromium and Firefox, on both the published page and `file://`: zero external network requests, no console errors, language switch, totals and CPP calculations, copy buttons, export and import round trips (with and without encryption), the erase-all button, paste mode (only lines with amounts are listed, copying marks a line done and moves on, a changed amount loses its mark), the check (match, missing line, line entered twice, cents-only difference) and the "Report a problem" and "Send a request" links (they carry the tool and browser details and none of the entered amounts).
 
 The tests are in [tests/run.js](tests/run.js). The tool itself has no dependencies; Playwright is needed only to run the tests.
 
@@ -152,7 +154,7 @@ node run.js firefox https://moriyama-dev.github.io/ca-sole-prop-tax-guide/
 
 ## Found a mistake?
 
-Please open an issue for wrong line numbers, explanations or calculations, ideally with the URL of the canada.ca page that shows the right answer. Do not put your own amounts or personal information in issues or pull requests.
+Please [open an issue](https://github.com/moriyama-dev/ca-sole-prop-tax-guide/issues) for wrong line numbers, explanations or calculations, ideally with the URL of the canada.ca page that shows the right answer. "Report a problem" and "Send a request" at the bottom of the page open a new issue that already lists the date the tool's data was checked, your browser, the display language, the tax year and the time. The amounts you entered are never included. Do not put your own amounts or personal information in issues or pull requests.
 
 ## License
 

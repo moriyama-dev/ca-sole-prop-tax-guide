@@ -6,7 +6,7 @@
  *   node run.js firefox  <URL>           公開ページなど、指定した URL で確認
  *
  * 確認する内容: 外部への通信がゼロ、コンソールエラーなし、日英切り替え、合計と CPP の計算、コピー、
- * 書き出しと読み込みの往復（暗号化あり・なし）、全消去、貼り付けモード、照合。
+ * 書き出しと読み込みの往復（暗号化あり・なし）、全消去、貼り付けモード、照合、問題の報告と要望のリンク。
  * 入れる金額はすべてテスト用の作り物です。書き出したファイルは OS の一時フォルダに置きます。
  */
 const pw = require('playwright');
@@ -228,6 +228,44 @@ function eq(a, b, label) { if (a !== b) throw new Error((label || 'value') + ': 
     const cookies = await context.cookies();
     eq(cookies.length, 0, 'cookies');
     return keys.join(', ');
+  });
+
+  await check('feedback links: new GitHub issue with tool details only, none of the entered data', async () => {
+    const repo = 'https://github.com/moriyama-dev/ca-sole-prop-tax-guide';
+    await page.click('#lang-ja'); await ready();
+    const links = await page.evaluate(() => Array.from(document.querySelectorAll('.foot-links a')).map((a) => ({ id: a.id, target: a.target, rel: a.rel })));
+    eq(links.map((l) => l.id).join(','), 'feedback-report,feedback-request,feedback-repo', 'order');
+    assert(links.every((l) => l.target === '_blank' && l.rel.includes('noopener') && l.rel.includes('noreferrer')), 'target/rel');
+    eq(await page.locator('#feedback-report').innerText(), '問題を報告', 'ja report'); eq(await page.locator('#feedback-request').innerText(), '要望を伝える', 'ja request');
+    eq(await page.getAttribute('#feedback-repo', 'href'), repo, 'repo link');
+    const parse = async (id) => new URL(await page.getAttribute(id, 'href'));
+    const rep = await parse('#feedback-report'); const req = await parse('#feedback-request');
+    eq(rep.origin + rep.pathname, repo + '/issues/new', 'report url'); eq(req.origin + req.pathname, repo + '/issues/new', 'request url');
+    eq(rep.searchParams.get('labels'), 'bug', 'report label'); eq(req.searchParams.get('labels'), 'enhancement', 'request label');
+    const rb = rep.searchParams.get('body'); const qb = req.searchParams.get('body');
+    assert(rb.includes('何が起きたか') && rb.includes('再現手順'), 'report headings');
+    assert(qb.includes('してほしいこと') && qb.includes('それがあると何が楽になるか'), 'request headings');
+    for (const b of [rb, qb]) {
+      assert(b.includes('金額や個人情報は書かないでください'), 'reminder');
+      assert(/- Browser: \S+/.test(b) && b.includes('- Language: ja') && b.includes('- Tax year: 2025'), 'details: ' + b);
+      assert(/- Time: \d{4}-\d\d-\d\d \d\d:\d\d \(America\/Toronto\)/.test(b), 'Toronto time: ' + b);
+      assert(b.includes('- Opened as: ' + (base.protocol === 'file:' ? 'local file' : 'web page')), 'opened as');
+      const rest = b.replace(/- (Browser|Time): .*/g, '');
+      assert(!/113|13000|24000|23362|300\.50|95162|テスト|file:|https?:/.test(rest), 'entered data or page location in the issue body');
+    }
+    // the link is rebuilt when pressed (the default action is cancelled here so nothing is opened)
+    const refreshed = await page.evaluate(() => {
+      const a = document.getElementById('feedback-report');
+      a.setAttribute('href', 'about:blank');
+      a.addEventListener('click', (e) => e.preventDefault(), { once: true });
+      a.click();
+      return a.getAttribute('href');
+    });
+    assert(refreshed.startsWith(repo + '/issues/new?labels=bug&body='), 'href after click: ' + refreshed.slice(0, 60));
+    await page.click('#lang-en'); await ready();
+    eq(await page.locator('#feedback-report').innerText(), 'Report a problem', 'en report'); eq(await page.locator('#feedback-request').innerText(), 'Send a request', 'en request');
+    assert((await parse('#feedback-report')).searchParams.get('body').includes('- Language: en'), 'en language in body');
+    await page.click('#lang-ja'); await ready();
   });
 
   const snapshot = async () => JSON.parse((await lsDump())['cstg:v1:year:2025']);

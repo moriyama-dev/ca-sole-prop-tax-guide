@@ -156,6 +156,9 @@
 
       footerLicense: 'コードは MIT ライセンス。CRA・法令・Wealthsimple のヘルプの文章は引用とリンクのみで、MIT の対象外です。',
       footerRepo: 'GitHub のレポジトリ',
+      feedbackReport: '問題を報告',
+      feedbackRequest: '要望を伝える',
+      feedbackNote: '「問題を報告」「要望を伝える」を押すと、GitHub の新しい Issue の画面が別のタブで開きます。本文に入るのは、このツールのデータの確認日、ブラウザの種類、表示言語、年度、日時だけです。入力した金額は入りません。Issue には、金額や個人情報を書かないでください。',
       footerOffline: 'ZIP をダウンロードして index.html を開けば、オフラインでも使えます。',
 
       'rateLabel.cpp.selfBaseRatePct': 'CPP 基本分の料率',
@@ -360,6 +363,9 @@
 
       footerLicense: 'Code is under the MIT License. Wording from the CRA, statutes and Wealthsimple help articles appears only as short quotations and links and is not covered by the MIT License.',
       footerRepo: 'GitHub repository',
+      feedbackReport: 'Report a problem',
+      feedbackRequest: 'Send a request',
+      feedbackNote: '"Report a problem" and "Send a request" open a new issue on GitHub in another tab. The issue starts with the date this tool\'s data was checked, your browser type, the display language, the tax year and the time. The amounts you entered are never included. Please do not write amounts or personal information in the issue.',
       footerOffline: 'Download the ZIP and open index.html to use it offline.',
 
       'rateLabel.cpp.selfBaseRatePct': 'CPP base contribution rate',

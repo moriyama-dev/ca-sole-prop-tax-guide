@@ -408,6 +408,51 @@
   }
 
   /* ================================================================== *
+   * 問題を報告／要望を伝える
+   *   GitHub の新しい Issue の画面を、別のタブで開く（このページからの通信ではなく、利用者が押すリンク）。
+   *   本文に入れておくのは、ツールとブラウザの情報だけ。入力した金額・メモ・ページの場所は入れない。
+   * ================================================================== */
+  function torontoNow() {
+    try {
+      return new Date().toLocaleString('sv-SE', { timeZone: 'America/Toronto' }).slice(0, 16) + ' (America/Toronto)';
+    } catch (e) {
+      return new Date().toISOString().slice(0, 16) + ' (UTC)';
+    }
+  }
+
+  function issueUrl(kind) {
+    var isRequest = kind === 'request';
+    var ua = (root.navigator && root.navigator.userAgent) || 'unknown';
+    var local = root.location && root.location.protocol === 'file:';
+    var body = [
+      '<!-- Please do not write your amounts or personal information here. / 金額や個人情報は書かないでください。 -->',
+      ''
+    ].concat(isRequest
+      ? ['**What would you like this guide to do? / してほしいこと**', '', '', '**Why would it help? / それがあると何が楽になるか**', '', '']
+      : ['**What happened / 何が起きたか**', '', '', '**Steps to reproduce / 再現手順**', '', '']
+    ).concat([
+      '---',
+      '- Guide: data checked ' + rates.lastChecked + ', Form T2125 ' + rates.formEdition.t2125 + ' edition',
+      '- Opened as: ' + (local ? 'local file' : 'web page'),
+      '- Tax year: ' + state.year + ', view: ' + (state.mode === 'transfer' ? 'paste and check' : 'enter amounts'),
+      '- Browser: ' + ua,
+      '- Language: ' + state.lang,
+      '- Time: ' + torontoNow()
+    ]).join('\n');
+    return REPO_URL + '/issues/new?labels=' + (isRequest ? 'enhancement' : 'bug') + '&body=' + encodeURIComponent(body);
+  }
+
+  function issueLink(kind, id, text) {
+    var a = extLink(issueUrl(kind), text);
+    /* 押した時点の日時・年度・表示にする */
+    var refresh = function () { a.setAttribute('href', issueUrl(kind)); };
+    a.id = id;
+    a.addEventListener('click', refresh);
+    a.addEventListener('auxclick', refresh);
+    return a;
+  }
+
+  /* ================================================================== *
    * 画面
    * ================================================================== */
   var ui = null;
@@ -1393,7 +1438,11 @@
     return h('footer', { class: 'foot' },
       h('p', { text: t('footerLicense') }),
       h('p', { text: t('footerOffline') }),
-      h('p', null, extLink(REPO_URL, t('footerRepo')))
+      h('ul', { class: 'foot-links' },
+        h('li', null, issueLink('problem', 'feedback-report', t('feedbackReport'))),
+        h('li', null, issueLink('request', 'feedback-request', t('feedbackRequest'))),
+        h('li', null, h('a', { id: 'feedback-repo', href: REPO_URL, target: '_blank', rel: 'noopener noreferrer', text: t('footerRepo') }))),
+      h('p', { text: t('feedbackNote') })
     );
   }
 
