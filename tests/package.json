@@ -1,0 +1,12 @@
+{
+  "name": "ca-sole-prop-tax-guide-tests",
+  "private": true,
+  "description": "Browser tests for the entry guide. The app itself has no dependencies; Playwright is needed only to run these tests.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node run.js chromium && node run.js firefox"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

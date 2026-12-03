@@ -10,7 +10,10 @@
  *   pageModified ページ自身に表示されている更新日（PDF は版の表記）
  *
  * 年度更新のときは、URL を開き直し、checked と taxYear を書き換えてください。
- * CRA・法令の文章そのものは MIT ライセンスの対象外です（引用とリンクのみ）。
+ * CRA・法令・Wealthsimple のヘルプの文章そのものは MIT ライセンスの対象外です（引用とリンクのみ）。
+ *
+ * ws-* は Wealthsimple が公開しているヘルプ記事です（ログインなしで読めるページ）。
+ * 申告ソフトの画面そのものには、このツールもこのレポジトリの管理者もアクセスしていません。
  */
 (function (root) {
   'use strict';
@@ -23,6 +26,7 @@
   var GST = CRA + 'tax/businesses/topics/gst-hst-businesses/';
   var PAYROLL = CRA + 'tax/businesses/topics/payroll/';
   var LAWS = 'https://laws-lois.justice.gc.ca/eng/acts/';
+  var WSHELP = 'https://help.wealthsimple.com/hc/en-ca/articles/';
 
   TG.sources = {
     lastChecked: '2026-12-02',
@@ -231,6 +235,39 @@
         checked: '2026-12-02',
         taxYear: null,
         pageModified: null
+      },
+      'ws-t2125': {
+        publisher: 'Wealthsimple',
+        title: {
+          ja: 'Wealthsimple ヘルプ: Report self-employment income on a T2125',
+          en: 'Wealthsimple Help Centre: Report self-employment income on a T2125'
+        },
+        url: WSHELP + '4408339655323-Report-self-employment-income-on-a-T2125',
+        checked: '2026-12-03',
+        taxYear: null,
+        pageModified: '2026-01-15'
+      },
+      'ws-quick': {
+        publisher: 'Wealthsimple',
+        title: {
+          ja: 'Wealthsimple ヘルプ: Report income using the Quick Method for GST/HST',
+          en: 'Wealthsimple Help Centre: Report income using the Quick Method for GST/HST'
+        },
+        url: WSHELP + '4409716533147-Report-income-using-the-Quick-Method-for-GST-HST',
+        checked: '2026-12-03',
+        taxYear: null,
+        pageModified: '2025-01-12'
+      },
+      'ws-home': {
+        publisher: 'Wealthsimple',
+        title: {
+          ja: 'Wealthsimple ヘルプ: Claim rent for a small business or home office',
+          en: 'Wealthsimple Help Centre: Claim rent for a small business or home office'
+        },
+        url: WSHELP + '4409775009691-Claim-rent-for-a-small-business-or-home-office',
+        checked: '2026-12-03',
+        taxYear: null,
+        pageModified: '2025-01-12'
       }
     }
   };

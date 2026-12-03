@@ -7,7 +7,11 @@ English: [README.en.md](README.en.md)
 - 使う: <https://moriyama-dev.github.io/ca-sole-prop-tax-guide/>
 - オフラインで使う: このページ右上の **Code → Download ZIP** で落として展開し、`index.html` をダブルクリック
 
-画面には「この行にこの金額」が並びます。各行の「コピー」を押して、申告ソフトの同じ行番号の欄に自分で貼り付けます。
+## 使い方
+
+1. **金額を入れる。** 「1. 金額を入れる」の画面で、上から順に当てはまる行に金額を入れます。合計と CPP は自動で計算されます。
+2. **貼り付ける。** 「2. 貼り付けて照合する」に切り替えると、金額を入れた行だけが、Wealthsimple Tax の区画ごとに並びます。「コピー」を押して、申告ソフトの同じ欄に自分で貼り付けます。コピーした行には「済み」の印が付き、次の行に移ります。
+3. **照合する。** 申告ソフトが出した合計（総収入・経費合計・純利益・CPP など）を入れると、このツールの計算と見比べます。違っていれば、差額と同じ金額の行を「入れ忘れ」「二重に入力」の候補として示します。
 
 ## 免責
 
@@ -49,6 +53,7 @@ English: [README.en.md](README.en.md)
 - 「JSON で書き出す」で手元にファイルを残せます。ファイル名は `ca-tax-guide-2026.private.json` の形です。
 - 書き出すときにパスワードで暗号化できます。Web Crypto を使い、PBKDF2（SHA-256、60 万回）で鍵を作って AES-GCM（256 ビット）で暗号化します。パスワードは保存されません。忘れるとファイルは開けません。
 - 前年に書き出したファイルを読み込むと、各行に前年の金額と差が出ます。
+- 貼り付けの「済み」の印と、照合で入れた申告ソフトの金額も、そのブラウザの localStorage だけに保存されます。書き出しファイルには入りません。
 - 「この端末のデータを全部消す」で、そのブラウザに保存した全年度のデータを消せます。
 
 気をつけること:
@@ -71,6 +76,7 @@ English: [README.en.md](README.en.md)
 | Schedule 8（CPP の計算式） | 2025 年分（5000-S8 E (25)） |
 | CPP の上限・基礎控除・料率の合計 | 2025 年・2026 年とも公開済み |
 | GST/HST（オンタリオ州 13%、登録の基準、クイックメソッドの料率） | 確認日時点の現行値 |
+| Wealthsimple Tax の区画名と、クイックメソッドの欄名 | Wealthsimple の公開ヘルプ記事 3 本（2026-12-03 確認） |
 
 2026 年分の T2125・Schedule 8・T4002 はまだ公開されていません。そのため、2026 年分を選ぶと、画面に「2025 年分の値です。2026 年分は公開後に要確認」と表示されます。値を推測では埋めていません。
 
@@ -89,9 +95,22 @@ English: [README.en.md](README.en.md)
 
 注意: GitHub は、公開レポジトリで 60 日間動きがないと、スケジュール実行を自動で止めます。年に 1 回のこの通知は止まっている可能性があるので、カレンダーにも予定を入れておくと確実です。
 
-## 入力順（プロファイル）
+## Wealthsimple Tax との対応表（プロファイル）
 
-項目の並び順は [profiles/wealthsimple.js](profiles/wealthsimple.js) で決めています。今は T2125 書式（2025 年版）の順に並べているだけで、Wealthsimple Tax の実際の画面順は未確認です。画面では行番号と英語の項目名を手がかりに探してください。
+このツールの項目が Wealthsimple Tax のどこに当たるかは、[profiles/wealthsimple.js](profiles/wealthsimple.js) で決めています。
+
+確認できていること（Wealthsimple が公開しているヘルプ記事による）:
+
+- 追加する区画の名前（Business, Professional, and Commission Income）と、その中の小区画の名前（Income & Expenses、Business-use-of-home expenses など）
+- クイックメソッドの 2 つの欄の名前
+- 賃貸の人の家賃を、自宅オフィスの "Other Expenses" に入れること
+
+確認できていないこと:
+
+- 小区画の中での欄の並び順と、個々の欄の名前。今は T2125 書式（2025 年版）の順です。行番号と英語の項目名を手がかりに探してください。
+- 車の費用・減価償却・自宅オフィスの割合を、Wealthsimple がどこまで自分で計算するか。該当する行に、その旨の案内を出しています。
+
+このツールもレポジトリの管理者も、申告ソフトの画面にはアクセスしていません。実際の画面で並び順を確かめた人は、Issue で知らせてください（金額や個人情報は書かないでください）。
 
 ## 設計の判断
 
@@ -110,15 +129,26 @@ assets/style.css           見た目
 data/t2125.js              T2125 と Schedule 8 Part 4 の項目定義
 data/rates.js              毎年変わる数値（CPP の上限・料率など）
 data/sources.js            根拠リンク一覧（URL・最終確認日・対象年度）
-profiles/wealthsimple.js   入力順の定義
+profiles/wealthsimple.js   Wealthsimple Tax との対応表（区画・欄の案内・照合する合計）
 .github/workflows/yearly-review.yml   年度更新の Issue を立てる
+tests/run.js               ブラウザでの動作確認（Playwright）
 ```
 
-ビルドは不要です。依存パッケージもありません。
+ビルドは不要です。ツール本体に依存パッケージはありません。
 
 ## 動作確認
 
-Chromium と Firefox のヘッドレスブラウザで、公開ページと `file://` の両方について次を確認しています: 外部への通信がゼロ、コンソールエラーなし、日英の切り替え、合計と CPP の計算、コピー、書き出しと読み込みの往復（暗号化あり・なし）、全消去。
+Chromium と Firefox のヘッドレスブラウザで、公開ページと `file://` の両方について次を確認しています: 外部への通信がゼロ、コンソールエラーなし、日英の切り替え、合計と CPP の計算、コピー、書き出しと読み込みの往復（暗号化あり・なし）、全消去、貼り付けモード（金額のある行だけが並ぶ・コピーで済みになり次の行へ移る・金額が変わったら済みが外れる）、照合（一致・入れ忘れ・二重入力・端数の違いの見分け）。
+
+テストは [tests/run.js](tests/run.js) にあります。ツール本体に依存パッケージはなく、Playwright が要るのはテストを動かすときだけです。
+
+```
+cd tests
+npm install
+npx playwright install chromium firefox
+node run.js chromium          # このレポジトリの index.html を file:// で確認
+node run.js firefox https://moriyama-dev.github.io/ca-sole-prop-tax-guide/
+```
 
 ## 間違いを見つけたら
 
@@ -128,4 +158,4 @@ Chromium と Firefox のヘッドレスブラウザで、公開ページと `fil
 
 コードは [MIT ライセンス](LICENSE) です。
 
-CRA（canada.ca）と法令（Justice Laws）の文章は、引用とリンクのみで、MIT ライセンスの対象外です。書式の行番号・項目名は、CRA が公開している書式の表記を確認して記載しています。Wealthsimple は Wealthsimple Technologies Inc. の商標で、このプロジェクトは同社と無関係です。
+CRA（canada.ca）、法令（Justice Laws）、Wealthsimple のヘルプ記事の文章は、引用とリンクのみで、MIT ライセンスの対象外です。書式の行番号・項目名は、CRA が公開している書式の表記を確認して記載しています。Wealthsimple は Wealthsimple Technologies Inc. の商標で、このプロジェクトは同社と無関係です。

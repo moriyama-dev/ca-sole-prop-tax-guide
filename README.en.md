@@ -7,7 +7,11 @@ A free entry guide for sole proprietors in Ontario, Canada. Keep it beside your 
 - Use it: <https://moriyama-dev.github.io/ca-sole-prop-tax-guide/>
 - Use it offline: **Code → Download ZIP** on this page, unzip, and double-click `index.html`
 
-The page lists "this amount on this line". Press "Copy" on a line and paste the amount yourself into the field with the same line number in your tax software.
+## How to use it
+
+1. **Enter amounts.** Under "1. Enter amounts", work from the top and fill in the lines that apply to you. Totals and CPP are calculated for you.
+2. **Paste.** Switch to "2. Paste and check". Only the lines with amounts are listed, grouped by Wealthsimple Tax section. Press "Copy" and paste each amount yourself into the matching field in your tax software. A copied line is marked "Done" and the next line is selected.
+3. **Check.** Type in the totals your tax software shows (gross income, total expenses, net income, CPP and so on). They are compared with what this tool calculated. If they differ, lines whose amount equals the difference are suggested as "possibly missing" or "possibly entered twice".
 
 ## Disclaimer
 
@@ -49,6 +53,7 @@ The CSP (Content-Security-Policy) in `index.html` allows only scripts and styles
 - "Export as JSON" gives you a file to keep, named like `ca-tax-guide-2026.private.json`.
 - You can encrypt the export with a password. It uses Web Crypto: PBKDF2 (SHA-256, 600,000 iterations) to derive the key and AES-GCM (256-bit) to encrypt. The password is not stored. If you forget it, the file cannot be opened.
 - Load a file you exported for an earlier year and each line shows that year's amount and the change.
+- The "Done" marks and the tax-software totals you type for the check are also stored only in that browser's localStorage. They are not included in the export file.
 - "Erase all data on this device" removes every year's data stored in that browser.
 
 Things to watch:
@@ -71,6 +76,7 @@ Status as of 2026-12-02:
 | Schedule 8 (CPP calculation) | 2025 (5000-S8 E (25)) |
 | CPP ceilings, basic exemption and combined rates | published for both 2025 and 2026 |
 | GST/HST (13% in Ontario, registration threshold, quick method rates) | current as of the date checked |
+| Wealthsimple Tax section names and the Quick Method field names | three public Wealthsimple help articles (checked 2026-12-03) |
 
 The 2026 editions of Form T2125, Schedule 8 and Guide T4002 are not published yet. When you choose 2026, the page says "This is the 2025 value. Check again once the 2026 value is published." Nothing was filled in by guesswork.
 
@@ -89,9 +95,22 @@ Steps:
 
 Note: GitHub automatically disables scheduled workflows in a public repository after 60 days without repository activity. A once-a-year reminder may therefore have been switched off, so put it in your calendar as well.
 
-## Entry order (profiles)
+## Mapping to Wealthsimple Tax (profiles)
 
-The order of the items is set in [profiles/wealthsimple.js](profiles/wealthsimple.js). For now it simply follows Form T2125 (2025 edition); the actual order of the Wealthsimple Tax screens has not been checked. Match by line number and by the English item name.
+Where each item of this tool belongs in Wealthsimple Tax is set in [profiles/wealthsimple.js](profiles/wealthsimple.js).
+
+Checked (against help articles Wealthsimple publishes):
+
+- The name of the section to add (Business, Professional, and Commission Income) and of its subsections (Income & Expenses, Business-use-of-home expenses and so on)
+- The names of the two Quick Method fields
+- That renters enter rent under "Other Expenses" in the home-office subsection
+
+Not checked:
+
+- The order of the fields inside each subsection, and the individual field names. For now items follow Form T2125 (2025 edition). Match by line number and by the English item name.
+- How much of the motor vehicle, CCA and home-office proportion calculations Wealthsimple does itself. The affected lines carry a note saying so.
+
+Neither this tool nor the maintainer accesses the tax software's screens. If you have checked the order on the real screens, please open an issue (without amounts or personal information).
 
 ## Design decisions
 
@@ -110,15 +129,26 @@ assets/style.css           styles
 data/t2125.js              item definitions for T2125 and Schedule 8, Part 4
 data/rates.js              numbers that change every year (CPP ceilings, rates)
 data/sources.js            source list (URL, date last checked, tax year)
-profiles/wealthsimple.js   entry order
+profiles/wealthsimple.js   mapping to Wealthsimple Tax (sections, field notes, totals to check)
 .github/workflows/yearly-review.yml   opens the yearly update issue
+tests/run.js               browser tests (Playwright)
 ```
 
-There is no build step and there are no dependencies.
+There is no build step, and the tool itself has no dependencies.
 
 ## How it was tested
 
-Headless Chromium and Firefox, on both the published page and `file://`: zero external network requests, no console errors, language switch, totals and CPP calculations, copy buttons, export and import round trips (with and without encryption), and the erase-all button.
+Headless Chromium and Firefox, on both the published page and `file://`: zero external network requests, no console errors, language switch, totals and CPP calculations, copy buttons, export and import round trips (with and without encryption), the erase-all button, paste mode (only lines with amounts are listed, copying marks a line done and moves on, a changed amount loses its mark) and the check (match, missing line, line entered twice, cents-only difference).
+
+The tests are in [tests/run.js](tests/run.js). The tool itself has no dependencies; Playwright is needed only to run the tests.
+
+```
+cd tests
+npm install
+npx playwright install chromium firefox
+node run.js chromium          # checks this repository's index.html over file://
+node run.js firefox https://moriyama-dev.github.io/ca-sole-prop-tax-guide/
+```
 
 ## Found a mistake?
 
@@ -128,4 +158,4 @@ Please open an issue for wrong line numbers, explanations or calculations, ideal
 
 Code is under the [MIT License](LICENSE).
 
-Text from the CRA (canada.ca) and from statutes (Justice Laws) appears only as short quotations and links and is not covered by the MIT License. Line numbers and item names are given as they appear on the forms the CRA publishes. Wealthsimple is a trademark of Wealthsimple Technologies Inc.; this project is not connected with that company.
+Text from the CRA (canada.ca), from statutes (Justice Laws) and from Wealthsimple help articles appears only as short quotations and links and is not covered by the MIT License. Line numbers and item names are given as they appear on the forms the CRA publishes. Wealthsimple is a trademark of Wealthsimple Technologies Inc.; this project is not connected with that company.
