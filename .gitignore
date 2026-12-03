@@ -1,0 +1,10 @@
+# 個人データの誤コミット防止 / Keep personal data out of the repository
+# このツールが書き出すファイル（ca-tax-guide-2026.private.json など）
+*.private.json
+# 自分の領収書や書き出しファイルを置く場所
+my-data/
+
+# OS・エディタ・作業用
+.DS_Store
+Thumbs.db
+node_modules/

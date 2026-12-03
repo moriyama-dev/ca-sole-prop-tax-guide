@@ -1,0 +1,78 @@
+# 毎年 1 月中旬に「年度更新が必要です」という Issue を立てる。
+# Opens a reminder issue in mid-January each year.
+#
+# 権限は issues: write だけ。レポジトリの中身は読み書きしない（checkout もしない）。
+# 手動実行（Run workflow）は、既定では Issue を立てずに内容を表示するだけ（dry run）。
+#
+# 注意: 公開レポジトリで 60 日間動きがないと、GitHub はスケジュール実行を自動で止める。
+name: Yearly review reminder
+
+on:
+  schedule:
+    # 1 月 15 日 14:00 UTC（トロントの朝 9 時）
+    - cron: '0 14 15 1 *'
+  workflow_dispatch:
+    inputs:
+      create_issue:
+        description: 'Issue を実際に立てる（false なら内容を表示するだけ）'
+        type: boolean
+        default: false
+
+permissions:
+  issues: write
+
+jobs:
+  open-issue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open the yearly review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          CREATE_ISSUE: ${{ inputs.create_issue }}
+        run: |
+          set -euo pipefail
+          year=$(date -u +%Y)
+          tax_year=$((year - 1))
+          title="${year} 年 1 月の年度更新: data/rates.js と根拠リンクの年度更新が必要です"
+
+          {
+            echo "data/rates.js と根拠リンクの年度更新が必要です。"
+            echo
+            echo "${tax_year} 年分の申告に向けて、次を確認してください。値は必ず canada.ca の現行ページを開いて確かめ、記憶や推測で書かないでください。"
+            echo
+            echo "- [ ] data/sources.js の URL を開き直し、${tax_year} 年分の版（T2125・T4002・Schedule 8）が出ているか確かめる"
+            echo "- [ ] data/rates.js に ${tax_year} 年分と ${year} 年分の数値を入れる（CPP の上限・基礎控除・料率、valueYear と source も）"
+            echo "- [ ] T2125 の行番号・項目名が変わっていたら data/t2125.js を直す"
+            echo "- [ ] Schedule 8 Part 4 の計算式が変わっていないか確かめる"
+            echo "- [ ] GST/HST の税率・登録の基準・クイックメソッドの料率を確かめる"
+            echo "- [ ] data/sources.js の checked（最終確認日）と taxYear を更新する"
+            echo "- [ ] data/rates.js の supportedYears・defaultYear・formEdition を更新する"
+            echo "- [ ] まだ公開されていない値は推測で埋めず、古い年度の値のままにする（画面に「要確認」と出る）"
+            echo "- [ ] README の「数字と行番号の根拠」の表を更新する"
+            echo
+            echo "---"
+            echo
+            echo "The yearly update of data/rates.js and the source links is due. Reopen the canada.ca pages listed in data/sources.js, update the numbers for tax year ${tax_year} from what those pages say (never from memory), and update the dates checked."
+          } > body.md
+
+          echo "Title: ${title}"
+          echo "-----"
+          cat body.md
+          echo "-----"
+
+          existing=$(gh issue list --state all --limit 200 --search "\"${year} 年 1 月の年度更新\" in:title" --json number --jq 'length')
+          echo "Existing issues with this title: ${existing}"
+          if [ "${existing}" != "0" ]; then
+            echo "An issue for ${year} already exists. Nothing to do."
+            exit 0
+          fi
+
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ "${CREATE_ISSUE}" != "true" ]; then
+            echo "Dry run: no issue created."
+            exit 0
+          fi
+
+          gh issue create --title "${title}" --body-file body.md

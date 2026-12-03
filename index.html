@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--
+  通信先の制限（CSP）:
+    読み込めるのは、このページと同じ場所にあるスクリプトとスタイルシートだけ。
+    connect-src 'none' なので、fetch・XHR・WebSocket などの通信は一切できない。
+    インラインのスクリプト・スタイルは使っていない。
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>申告ソフト入力ガイド（オンタリオ州の個人事業主・T2125） / Tax software entry guide (Ontario sole proprietors, T2125)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<aside class="disclaimer" id="disclaimer" aria-label="免責 / Disclaimer">
+  <div lang="ja">
+    <strong>免責</strong>
+    <ul>
+      <li>これは税務アドバイスではありません。</li>
+      <li>申告内容の最終責任は、申告する本人にあります。</li>
+      <li>CRA（カナダ歳入庁）とも Wealthsimple とも無関係で、どちらの公認も受けていません。</li>
+    </ul>
+  </div>
+  <div lang="en">
+    <strong>Disclaimer</strong>
+    <ul>
+      <li>This is not tax advice.</li>
+      <li>You alone are responsible for what you file.</li>
+      <li>Not affiliated with, or endorsed by, the CRA (Canada Revenue Agency) or Wealthsimple.</li>
+    </ul>
+  </div>
+</aside>
+
+<main id="app">
+  <noscript>
+    <p lang="ja">このページは JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。外部との通信は一切しません。</p>
+    <p lang="en">This page needs JavaScript. Please enable it in your browser. The page does not make any network requests.</p>
+  </noscript>
+</main>
+
+<script src="data/sources.js"></script>
+<script src="data/rates.js"></script>
+<script src="data/t2125.js"></script>
+<script src="profiles/wealthsimple.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/crypto.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
