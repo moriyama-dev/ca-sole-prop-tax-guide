@@ -1,161 +1,161 @@
-# 申告ソフト入力ガイド（オンタリオ州の個人事業主・T2125）
+# Tax software entry guide (Ontario sole proprietors, T2125)
 
-English: [README.en.md](README.en.md)
+English | [日本語](README.ja.md)
 
-カナダ・オンタリオ州の個人事業主（sole proprietor）が、確定申告ソフト（最初の対象は Wealthsimple Tax）に T2125 などを入力するときに横に置いて使う、無料の入力ガイドです。
+A free entry guide for sole proprietors in Ontario, Canada. Keep it beside your tax software (Wealthsimple Tax is the first target) while you enter Form T2125 and related amounts.
 
-- 使う: <https://moriyama-dev.github.io/ca-sole-prop-tax-guide/>
-- オフラインで使う: このページ右上の **Code → Download ZIP** で落として展開し、`index.html` をダブルクリック
+- Use it: <https://moriyama-dev.github.io/ca-sole-prop-tax-guide/>
+- Use it offline: **Code → Download ZIP** on this page, unzip, and double-click `index.html`
 
-## 使い方
+## How to use it
 
-1. **金額を入れる。** 「1. 金額を入れる」の画面で、上から順に当てはまる行に金額を入れます。合計と CPP は自動で計算されます。
-2. **貼り付ける。** 「2. 貼り付けて照合する」に切り替えると、金額を入れた行だけが、Wealthsimple Tax の区画ごとに並びます。「コピー」を押して、申告ソフトの同じ欄に自分で貼り付けます。コピーした行には「済み」の印が付き、次の行に移ります。
-3. **照合する。** 申告ソフトが出した合計（総収入・経費合計・純利益・CPP など）を入れると、このツールの計算と見比べます。違っていれば、差額と同じ金額の行を「入れ忘れ」「二重に入力」の候補として示します。
+1. **Enter amounts.** Under "1. Enter amounts", work from the top and fill in the lines that apply to you. Totals and CPP are calculated for you.
+2. **Paste.** Switch to "2. Paste and check". Only the lines with amounts are listed, grouped by Wealthsimple Tax section. Press "Copy" and paste each amount yourself into the matching field in your tax software. A copied line is marked "Done" and the next line is selected.
+3. **Check.** Type in the totals your tax software shows (gross income, total expenses, net income, CPP and so on). They are compared with what this tool calculated. If they differ, lines whose amount equals the difference are suggested as "possibly missing" or "possibly entered twice".
 
-## 免責
+## Disclaimer
 
-- これは税務アドバイスではありません。
-- 申告内容の最終責任は、申告する本人にあります。
-- CRA（カナダ歳入庁）とも Wealthsimple とも無関係で、どちらの公認も受けていません。
+- This is not tax advice.
+- You alone are responsible for what you file.
+- This project is not affiliated with, or endorsed by, the CRA (Canada Revenue Agency) or Wealthsimple.
 
-計算結果は、必ず申告ソフトが出した金額や CRA の書式と見比べてください。迷ったら会計士などの専門家に相談してください。
+Always compare the results with what your tax software calculates and with the CRA forms. If in doubt, ask an accountant.
 
-## 対象と範囲
+## Who it is for and what it covers
 
-対象は**オンタリオ州に住む個人事業主**です。**ケベック州は対象外**です（年金が QPP で、州の申告も別のため）。
+It is for **sole proprietors who live in Ontario**. **Quebec is not covered** (Quebec uses the QPP and has its own provincial return).
 
-扱うもの:
+Covered:
 
-- T2125 の事業収入（Part 3A・3B・3C）、売上原価（Part 3D）、経費（Part 4）、純利益（Part 5）
-- 自宅オフィス（business-use-of-home、Part 7）
-- GST/HST 登録者向けの入力（通常の方法・クイックメソッド）
-- 自営業の CPP（Schedule 8 Part 4）と、T1 に入る金額（line 22200・31000・42100）
+- T2125 income (Parts 3A, 3B, 3C), cost of goods sold (Part 3D), expenses (Part 4), net income (Part 5)
+- Business-use-of-home expenses (Part 7)
+- Entries for GST/HST registrants (regular method and quick method)
+- CPP on self-employment income (Schedule 8, Part 4) and the amounts that go on the T1 (lines 22200, 31000, 42100)
 
-扱わないもの:
+Not covered:
 
-- パートナーシップ（T2125 の 5B、line 9974、line 9943、Part 6、Part 8）
-- 車の費用の計算（Chart A）と減価償却の計算（Area A）。結果の金額を入れる欄だけあります
-- 給与所得（T4）がある人の CPP、年の途中で 18 歳・70 歳になった人などの月割り計算
-- 農業・漁業、所得税額そのものの計算
+- Partnerships (5B, line 9974, line 9943, Part 6, Part 8 of the T2125)
+- The motor vehicle calculation (Chart A) and the CCA calculation (Area A). There are fields for the resulting amounts only
+- CPP when you also have employment income (T4), and month-by-month proration (for example if you turned 18 or 70 in the year)
+- Farming and fishing, and the income tax calculation itself
 
-## このツールがしないこと
+## What the tool does not do
 
-- 申告ソフトには一切アクセスしません。自動入力・スクレイピング・ブラウザ拡張はありません。
-- 外部と通信しません。外部のスクリプト・フォント・CDN・解析タグを読み込みません。
-- 金額などの個人データを、このレポジトリにもサーバーにも置きません。
+- It never accesses your tax software. No auto-fill, no scraping, no browser extension.
+- It makes no network requests. No external scripts, fonts, CDNs or analytics.
+- No amounts or other personal data are kept in this repository or on any server.
 
-`index.html` の CSP（Content-Security-Policy）で、読み込めるものを同じ場所のスクリプトとスタイルシートだけに限り、`connect-src 'none'` で通信そのものを禁止しています。ブラウザの開発者ツールの Network タブを開いたまま操作すると、通信が起きないことを自分で確かめられます。
+The CSP (Content-Security-Policy) in `index.html` allows only scripts and stylesheets from the same place, and `connect-src 'none'` forbids connections altogether. You can check this yourself: keep the Network tab of your browser's developer tools open while you use the page.
 
-## 個人データの保存
+## Where your data is kept
 
-- 入力した金額は、**そのブラウザの localStorage だけ**に、課税年度ごとに保存されます。
-- 「JSON で書き出す」で手元にファイルを残せます。ファイル名は `ca-tax-guide-2026.private.json` の形です。
-- 書き出すときにパスワードで暗号化できます。Web Crypto を使い、PBKDF2（SHA-256、60 万回）で鍵を作って AES-GCM（256 ビット）で暗号化します。パスワードは保存されません。忘れるとファイルは開けません。
-- 前年に書き出したファイルを読み込むと、各行に前年の金額と差が出ます。
-- 貼り付けの「済み」の印と、照合で入れた申告ソフトの金額も、そのブラウザの localStorage だけに保存されます。書き出しファイルには入りません。
-- 「この端末のデータを全部消す」で、そのブラウザに保存した全年度のデータを消せます。
+- The amounts you enter are stored **only in that browser's localStorage**, separately for each tax year.
+- "Export as JSON" gives you a file to keep, named like `ca-tax-guide-2026.private.json`.
+- You can encrypt the export with a password. It uses Web Crypto: PBKDF2 (SHA-256, 600,000 iterations) to derive the key and AES-GCM (256-bit) to encrypt. The password is not stored. If you forget it, the file cannot be opened.
+- Load a file you exported for an earlier year and each line shows that year's amount and the change.
+- The "Done" marks and the tax-software totals you type for the check are also stored only in that browser's localStorage. They are not included in the export file.
+- "Erase all data on this device" removes every year's data stored in that browser.
 
-気をつけること:
+Things to watch:
 
-- 共用のパソコンでは、使い終わったら書き出してから全部消してください。
-- 暗号化せずに書き出したファイルは、開いた人が誰でも金額を読めます。
-- `index.html` をダブルクリックして開いた場合（`file://`）、ブラウザによっては、同じパソコンで開いた別のローカル HTML ファイルと保存領域が共有されます。出どころの分からない HTML ファイルを同じブラウザで開かないでください。
-- 書き出したファイルを Git に入れないでください。`.gitignore` で `*.private.json` と `my-data/` を除外しています。
+- On a shared computer, export when you finish and then erase everything.
+- An unencrypted export can be read by anyone who opens the file.
+- If you open `index.html` by double-clicking it (`file://`), some browsers share storage between that page and other local HTML files opened on the same computer. Do not open HTML files of unknown origin in the same browser.
+- Do not commit exported files to Git. `.gitignore` excludes `*.private.json` and `my-data/`.
 
-## 数字と行番号の根拠
+## Where the numbers and line numbers come from
 
-行番号・項目名・料率は、記憶ではなく canada.ca の現行ページを開いて確認したものだけを載せています。確認したページの URL・最終確認日・対象年度は [data/sources.js](data/sources.js) にあり、画面の各行と下部の「根拠リンク一覧」にも出ます。
+Line numbers, item names and rates were checked against the current pages on canada.ca, not written from memory. The URL, the date last checked and the tax year of each page are in [data/sources.js](data/sources.js), and are shown on each line and in the "Sources" table at the bottom of the page.
 
-2026-12-02 時点の状況:
+Status as of 2026-12-02:
 
-| 内容 | 確認できた版 |
+| Item | Edition checked |
 | --- | --- |
-| T2125 の書式（行番号・項目名） | 2025 年分（T2125 E (25)） |
-| ガイド T4002（各行の説明） | 2025 年分 |
-| Schedule 8（CPP の計算式） | 2025 年分（5000-S8 E (25)） |
-| CPP の上限・基礎控除・料率の合計 | 2025 年・2026 年とも公開済み |
-| GST/HST（オンタリオ州 13%、登録の基準、クイックメソッドの料率） | 確認日時点の現行値 |
-| Wealthsimple Tax の区画名と、クイックメソッドの欄名 | Wealthsimple の公開ヘルプ記事 3 本（2026-12-03 確認） |
+| Form T2125 (line numbers, item names) | 2025 (T2125 E (25)) |
+| Guide T4002 (line-by-line guidance) | 2025 |
+| Schedule 8 (CPP calculation) | 2025 (5000-S8 E (25)) |
+| CPP ceilings, basic exemption and combined rates | published for both 2025 and 2026 |
+| GST/HST (13% in Ontario, registration threshold, quick method rates) | current as of the date checked |
+| Wealthsimple Tax section names and the Quick Method field names | three public Wealthsimple help articles (checked 2026-12-03) |
 
-2026 年分の T2125・Schedule 8・T4002 はまだ公開されていません。そのため、2026 年分を選ぶと、画面に「2025 年分の値です。2026 年分は公開後に要確認」と表示されます。値を推測では埋めていません。
+The 2026 editions of Form T2125, Schedule 8 and Guide T4002 are not published yet. When you choose 2026, the page says "This is the 2025 value. Check again once the 2026 value is published." Nothing was filled in by guesswork.
 
-日本語の説明は CRA の文章の翻訳ではなく、作者が自分の言葉で書いたものです。CRA の原文は短い引用にとどめ、出典の URL を付けています。
+The Japanese explanations are written in the author's own words; they are not translations of CRA text. CRA wording appears only as short quotations with a source URL.
 
-## 毎年の更新
+## Yearly update
 
-毎年 1 月中旬に、GitHub Actions（[.github/workflows/yearly-review.yml](.github/workflows/yearly-review.yml)）が「data/rates.js と根拠リンクの年度更新が必要です」という Issue を自動で立てます。権限は `issues: write` だけです。
+In mid-January each year, GitHub Actions ([.github/workflows/yearly-review.yml](.github/workflows/yearly-review.yml)) opens an issue saying that `data/rates.js` and the source links need their yearly update. The workflow has `issues: write` permission only.
 
-更新の手順:
+Steps:
 
-1. [data/sources.js](data/sources.js) の URL を開き直し、新しい年度の版が出ているか確かめる
-2. [data/rates.js](data/rates.js) の数値を、確認したページの値に直す（`valueYear` と `source` も）
-3. 書式の行番号や項目名が変わっていたら [data/t2125.js](data/t2125.js) を直す
-4. `sources.js` の `checked`（最終確認日）と `taxYear` を更新する
+1. Reopen the URLs in [data/sources.js](data/sources.js) and see whether a new edition is out
+2. Update the numbers in [data/rates.js](data/rates.js) from the pages you checked (including `valueYear` and `source`)
+3. If line numbers or item names changed on the form, update [data/t2125.js](data/t2125.js)
+4. Update `checked` (date last checked) and `taxYear` in `sources.js`
 
-注意: GitHub は、公開レポジトリで 60 日間動きがないと、スケジュール実行を自動で止めます。年に 1 回のこの通知は止まっている可能性があるので、カレンダーにも予定を入れておくと確実です。
+Note: GitHub automatically disables scheduled workflows in a public repository after 60 days without repository activity. A once-a-year reminder may therefore have been switched off, so put it in your calendar as well.
 
-## Wealthsimple Tax との対応表（プロファイル）
+## Mapping to Wealthsimple Tax (profiles)
 
-このツールの項目が Wealthsimple Tax のどこに当たるかは、[profiles/wealthsimple.js](profiles/wealthsimple.js) で決めています。
+Where each item of this tool belongs in Wealthsimple Tax is set in [profiles/wealthsimple.js](profiles/wealthsimple.js).
 
-確認できていること（Wealthsimple が公開しているヘルプ記事による）:
+Checked (against help articles Wealthsimple publishes):
 
-- 追加する区画の名前（Business, Professional, and Commission Income）と、その中の小区画の名前（Income & Expenses、Business-use-of-home expenses など）
-- クイックメソッドの 2 つの欄の名前
-- 賃貸の人の家賃を、自宅オフィスの "Other Expenses" に入れること
+- The name of the section to add (Business, Professional, and Commission Income) and of its subsections (Income & Expenses, Business-use-of-home expenses and so on)
+- The names of the two Quick Method fields
+- That renters enter rent under "Other Expenses" in the home-office subsection
 
-確認できていないこと:
+Not checked:
 
-- 小区画の中での欄の並び順と、個々の欄の名前。今は T2125 書式（2025 年版）の順です。行番号と英語の項目名を手がかりに探してください。
-- 車の費用・減価償却・自宅オフィスの割合を、Wealthsimple がどこまで自分で計算するか。該当する行に、その旨の案内を出しています。
+- The order of the fields inside each subsection, and the individual field names. For now items follow Form T2125 (2025 edition). Match by line number and by the English item name.
+- How much of the motor vehicle, CCA and home-office proportion calculations Wealthsimple does itself. The affected lines carry a note saying so.
 
-このツールもレポジトリの管理者も、申告ソフトの画面にはアクセスしていません。実際の画面で並び順を確かめた人は、Issue で知らせてください（金額や個人情報は書かないでください）。
+Neither this tool nor the maintainer accesses the tax software's screens. If you have checked the order on the real screens, please open an issue (without amounts or personal information).
 
-## 設計の判断
+## Design decisions
 
-- **申告ソフトを iframe で埋め込まない。** Wealthsimple 側が埋め込みを拒否する設定にしているうえ、他人のページの中で金融サービスにログインさせるのはフィッシングと同じ形になるためです。別のウィンドウで並べて使います。このページは幅を狭くしても使えます。
-- **実行時に GitHub からデータを取りにいかない。** 説明や料率はレポジトリ内の JS ファイルで、公開ページを開けば常に最新が読み込まれます。ZIP 版は落とし直せば最新になります。通信を一切しないという約束を優先しています。
-- **ES Modules と fetch を使わない。** `index.html` をダブルクリックしただけで動くようにするためです。データは通常の `<script>` で読み込みます。
+- **No iframe around the tax software.** Wealthsimple sends headers that refuse framing, and asking people to log in to a financial service inside someone else's page is the same shape as phishing. Use two windows side by side; this page works in a narrow window.
+- **No fetching data from GitHub at run time.** The explanations and rates are JS files in the repository, so the published page always loads the latest. For the ZIP, download it again. Making no network requests at all takes priority.
+- **No ES modules and no fetch.** So that double-clicking `index.html` just works. Data is loaded with ordinary `<script>` tags.
 
-## ファイル構成
+## Files
 
 ```
-index.html                 画面の入口（CSP、免責の固定表示）
-assets/app.js              画面の組み立て、計算、保存、書き出し・読み込み
-assets/i18n.js             日本語／英語の文言
-assets/crypto.js           書き出しファイルの暗号化
-assets/style.css           見た目
-data/t2125.js              T2125 と Schedule 8 Part 4 の項目定義
-data/rates.js              毎年変わる数値（CPP の上限・料率など）
-data/sources.js            根拠リンク一覧（URL・最終確認日・対象年度）
-profiles/wealthsimple.js   Wealthsimple Tax との対応表（区画・欄の案内・照合する合計）
-.github/workflows/yearly-review.yml   年度更新の Issue を立てる
-tests/run.js               ブラウザでの動作確認（Playwright）
+index.html                 entry page (CSP, fixed disclaimer)
+assets/app.js              rendering, calculation, storage, export and import
+assets/i18n.js             Japanese / English UI strings
+assets/crypto.js           export file encryption
+assets/style.css           styles
+data/t2125.js              item definitions for T2125 and Schedule 8, Part 4
+data/rates.js              numbers that change every year (CPP ceilings, rates)
+data/sources.js            source list (URL, date last checked, tax year)
+profiles/wealthsimple.js   mapping to Wealthsimple Tax (sections, field notes, totals to check)
+.github/workflows/yearly-review.yml   opens the yearly update issue
+tests/run.js               browser tests (Playwright)
 ```
 
-ビルドは不要です。ツール本体に依存パッケージはありません。
+There is no build step, and the tool itself has no dependencies.
 
-## 動作確認
+## How it was tested
 
-Chromium と Firefox のヘッドレスブラウザで、公開ページと `file://` の両方について次を確認しています: 外部への通信がゼロ、コンソールエラーなし、日英の切り替え、合計と CPP の計算、コピー、書き出しと読み込みの往復（暗号化あり・なし）、全消去、貼り付けモード（金額のある行だけが並ぶ・コピーで済みになり次の行へ移る・金額が変わったら済みが外れる）、照合（一致・入れ忘れ・二重入力・端数の違いの見分け）。
+Headless Chromium and Firefox, on both the published page and `file://`: zero external network requests, no console errors, language switch, totals and CPP calculations, copy buttons, export and import round trips (with and without encryption), the erase-all button, paste mode (only lines with amounts are listed, copying marks a line done and moves on, a changed amount loses its mark) and the check (match, missing line, line entered twice, cents-only difference).
 
-テストは [tests/run.js](tests/run.js) にあります。ツール本体に依存パッケージはなく、Playwright が要るのはテストを動かすときだけです。
+The tests are in [tests/run.js](tests/run.js). The tool itself has no dependencies; Playwright is needed only to run the tests.
 
 ```
 cd tests
 npm install
 npx playwright install chromium firefox
-node run.js chromium          # このレポジトリの index.html を file:// で確認
+node run.js chromium          # checks this repository's index.html over file://
 node run.js firefox https://moriyama-dev.github.io/ca-sole-prop-tax-guide/
 ```
 
-## 間違いを見つけたら
+## Found a mistake?
 
-行番号・説明・計算の間違いは Issue で知らせてください。根拠になる canada.ca のページの URL を添えてもらえると助かります。Issue やプルリクエストに、自分の金額や個人情報を書かないでください。
+Please open an issue for wrong line numbers, explanations or calculations, ideally with the URL of the canada.ca page that shows the right answer. Do not put your own amounts or personal information in issues or pull requests.
 
-## ライセンス
+## License
 
-コードは [MIT ライセンス](LICENSE) です。
+Code is under the [MIT License](LICENSE).
 
-CRA（canada.ca）、法令（Justice Laws）、Wealthsimple のヘルプ記事の文章は、引用とリンクのみで、MIT ライセンスの対象外です。書式の行番号・項目名は、CRA が公開している書式の表記を確認して記載しています。Wealthsimple は Wealthsimple Technologies Inc. の商標で、このプロジェクトは同社と無関係です。
+Text from the CRA (canada.ca), from statutes (Justice Laws) and from Wealthsimple help articles appears only as short quotations and links and is not covered by the MIT License. Line numbers and item names are given as they appear on the forms the CRA publishes. Wealthsimple is a trademark of Wealthsimple Technologies Inc.; this project is not connected with that company.
